@@ -252,7 +252,7 @@ footer span{font-size:.36rem;letter-spacing:.25em;text-transform:uppercase;color
             <div class="exp-stat-label">Sales record</div>
         </div>
         <div class="exp-card sr sr-d3">
-            <div class="exp-role">Global Campaign Design</div>
+            <div class="exp-role">Group Graphic Designer</div>
             <div class="exp-company">GLS Group</div>
             <p class="exp-desc"><strong>Integrated campaigns across 40+ countries.</strong> Digital, print, CRM, OOH. Managed print production and file preparation, corporate design standards, and stakeholder communication across marketing and expansion teams.</p>
             <div class="exp-stat">40+</div>
@@ -266,7 +266,7 @@ footer span{font-size:.36rem;letter-spacing:.25em;text-transform:uppercase;color
             <div class="exp-stat-label">Direct reports</div>
         </div>
         <div class="exp-card sr sr-d2">
-            <div class="exp-role">360 Advertising</div>
+            <div class="exp-role">Graphic Designer</div>
             <div class="exp-company">DHL</div>
             <p class="exp-desc">Conceptual campaigns across <strong>12+ markets</strong>: banners, social, emailers, print collateral. <strong>20% of targeted leads in month one.</strong> Data-informed design connecting storytelling to measurable business outcomes.</p>
             <div class="exp-stat">20%</div>
@@ -345,6 +345,49 @@ footer span{font-size:.36rem;letter-spacing:.25em;text-transform:uppercase;color
 </footer>
 
 <script>
+// Advanced Protection
+(function(){
+    // Disable right-click
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Disable keyboard shortcuts for dev tools
+    document.addEventListener('keydown', e => {
+        if (e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && ['I','J','C','K'].includes(e.key.toUpperCase())) ||
+            (e.ctrlKey && e.key.toUpperCase() === 'U') ||
+            (e.metaKey && e.altKey && ['I','J','C','K','U'].includes(e.key.toUpperCase())) ||
+            (e.metaKey && e.shiftKey && e.key.toUpperCase() === 'C')) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+    // Disable text selection
+    document.addEventListener('selectstart', e => e.preventDefault());
+
+    // Disable drag
+    document.addEventListener('dragstart', e => e.preventDefault());
+
+    // Detect DevTools
+    const devtools = { open: false };
+    const threshold = 160;
+    setInterval(() => {
+        const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+        const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+        if (widthThreshold || heightThreshold) {
+            if (!devtools.open) {
+                devtools.open = true;
+                document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#fff;font-family:sans-serif;font-size:24px;">Access Denied</div>';
+            }
+        }
+    }, 500);
+
+    // Clear console
+    console.clear();
+    console.log('%cStop!', 'color:red;font-size:48px;font-weight:bold');
+    console.log('%cThis is a protected application.', 'font-size:16px');
+})();
+
 setTimeout(() => {
     document.getElementById('loader').classList.add('done');
     document.getElementById('nav').classList.add('vis');
